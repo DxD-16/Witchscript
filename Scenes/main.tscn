@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cl38xod342ivi"]
+
+[ext_resource type="Shader" uid="uid://c035lucw6th3f" path="res://Other/shine.gdshader" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://6akgk4y7o7lt" path="res://UI_textures/Witchscript_title.png" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://b7uhmvu0fq4te" path="res://Scenes/button.tscn" id="3_kry3j"]
+[ext_resource type="Texture2D" uid="uid://dm0np45u3vwit" path="res://UI_textures/Frame_normal.png" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://cscfosnejvgtw" path="res://Scenes/main_menu.gd" id="5_main_menu"]
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7dm0k"]
+gradient = SubResource("Gradient_1bvp3")
+
+[sub_resource type="Gradient" id="Gradient_8gbba"]
+offsets = PackedFloat32Array(0.07116105, 0.2247191, 1)
+colors = PackedColorArray(0.589409, 0.30203307, 3.85046e-07, 1, 0.56078434, 0.03137255, 0, 1, 0.19215687, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6bp64"]
+gradient = SubResource("Gradient_8gbba")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jjvhh"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kry3j"]
+height = 256
+noise = SubResource("FastNoiseLite_jjvhh")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8gbba"]
+shader = ExtResource("1_8gbba")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_kry3j")
+shader_parameter/gradient_tex = SubResource("GradientTexture2D_6bp64")
+shader_parameter/scroll_speed = 0.01999999955296
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/mix_amount = 1.0
+shader_parameter/blend_mode = 0
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.3
+
+[node name="Main" type="Node2D" unique_id=2076420977]
+script = ExtResource("5_main_menu")
+transition_duration = 0.6
+
+[node name="Main_Menu" type="Control" parent="." unique_id=494180095]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="menu_background" type="TextureRect" parent="Main_Menu" unique_id=927864735]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = SubResource("GradientTexture2D_7dm0k")
+
+[node name="menu_title" type="TextureRect" parent="Main_Menu/menu_background" unique_id=1494325900]
+material = SubResource("ShaderMaterial_8gbba")
+layout_mode = 0
+offset_left = 208.0
+offset_top = 20.0
+offset_right = 728.0
+offset_bottom = 199.0
+texture = ExtResource("2_jjvhh")
+
+[node name="menu_btns" type="VBoxContainer" parent="Main_Menu/menu_background" unique_id=2091834755]
+custom_minimum_size = Vector2(250, 270)
+layout_mode = 0
+offset_left = 355.0
+offset_top = 200.0
+offset_right = 605.0
+offset_bottom = 470.0
+theme_override_constants/separation = 5
+
+[node name="start_btn" parent="Main_Menu/menu_background/menu_btns" unique_id=468449298 instance=ExtResource("3_kry3j")]
+layout_mode = 2
+text = "Start"
+
+[node name="load_game_btn" parent="Main_Menu/menu_background/menu_btns" unique_id=420232768 instance=ExtResource("3_kry3j")]
+layout_mode = 2
+text = "Load game"
+
+[node name="options_btn" parent="Main_Menu/menu_background/menu_btns" unique_id=1837847851 instance=ExtResource("3_kry3j")]
+layout_mode = 2
+text = "Options"
+
+[node name="wishlist_btn" parent="Main_Menu/menu_background/menu_btns" unique_id=142653587 instance=ExtResource("3_kry3j")]
+layout_mode = 2
+text = "Wishlist"
+
+[node name="quit_btn" parent="Main_Menu/menu_background/menu_btns" unique_id=176691772 instance=ExtResource("3_kry3j")]
+layout_mode = 2
+text = "Quit"
+
+[node name="quit_dialog" type="NinePatchRect" parent="Main_Menu/menu_background" unique_id=1677710937]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 600.0
+offset_right = 630.0
+offset_bottom = 800.0
+texture = ExtResource("4_jjvhh")
+region_rect = Rect2(0, 0, 50, 50)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main_Menu/menu_background/quit_dialog" unique_id=2090608599]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 275.0
+offset_bottom = 175.0
+theme_override_constants/separation = 70
+
+[node name="Label" type="Label" parent="Main_Menu/menu_background/quit_dialog/VBoxContainer" unique_id=525045910]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "do you really want to quit?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Main_Menu/menu_background/quit_dialog/VBoxContainer" unique_id=169437651]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="cancel_btn" parent="Main_Menu/menu_background/quit_dialog/VBoxContainer/HBoxContainer" unique_id=845721455 instance=ExtResource("3_kry3j")]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+text = "Cancel"
+
+[node name="quit_btn" parent="Main_Menu/menu_background/quit_dialog/VBoxContainer/HBoxContainer" unique_id=1293463505 instance=ExtResource("3_kry3j")]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+text = "Quit"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1081055296]
+environment = SubResource("Environment_h2yge")
+
+[node name="Dungeon" type="Control" parent="." unique_id=2035693721]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

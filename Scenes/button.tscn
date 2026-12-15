@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://b7uhmvu0fq4te"]
+
+[ext_resource type="Shader" uid="uid://c035lucw6th3f" path="res://Other/shine.gdshader" id="1_0kpiu"]
+[ext_resource type="Script" uid="uid://cdrudstvrx61p" path="res://Scenes/button_effects.gd" id="1_smycg"]
+[ext_resource type="Shader" uid="uid://dcuwknvfhau0w" path="res://Other/pulse.gdshader" id="2_iju5o"]
+[ext_resource type="Texture2D" uid="uid://d1cn7uubp4vx8" path="res://UI_textures/Frame_pressed.png" id="2_smycg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iju5o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_edukx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_svtet"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nrk2b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c4mwi"]
+
+[sub_resource type="Theme" id="Theme_smycg"]
+Button/colors/font_color = Color(0.56078434, 0.03137255, 0, 1)
+Button/colors/font_hover_color = Color(0.4262894, 0.98464376, 0.99999994, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_iju5o")
+Button/styles/focus = SubResource("StyleBoxEmpty_edukx")
+Button/styles/hover = SubResource("StyleBoxEmpty_svtet")
+Button/styles/normal = SubResource("StyleBoxEmpty_nrk2b")
+Button/styles/pressed = SubResource("StyleBoxEmpty_c4mwi")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4c57u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kek77"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dg77c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+shader = ExtResource("2_iju5o")
+
+[sub_resource type="Gradient" id="Gradient_edukx"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_21xkr"]
+gradient = SubResource("Gradient_edukx")
+width = 40
+height = 40
+
+[sub_resource type="Gradient" id="Gradient_iju5o"]
+offsets = PackedFloat32Array(0, 0.3220974, 0.33333334, 0.66292137, 0.670412)
+colors = PackedColorArray(1, 1, 1, 1, 0.92156863, 0.67058825, 1, 1, 0.47843137, 0.7882353, 1, 1, 0.2980392, 0.89411765, 0.8803922, 1, 0.11764706, 1, 0.7607843, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_272bh"]
+gradient = SubResource("Gradient_iju5o")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_edukx"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lquwl"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_edukx")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_0kpiu")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_lquwl")
+shader_parameter/gradient_tex = SubResource("GradientTexture2D_272bh")
+shader_parameter/scroll_speed = 0.999999977648
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/blend_mode = 0
+
+[node name="Button" type="Button" unique_id=468449298]
+custom_minimum_size = Vector2(50, 50)
+theme = SubResource("Theme_smycg")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4c57u")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kek77")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_efxa6")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dg77c")
+script = ExtResource("1_smycg")
+hover_duration = 1.0
+unhover_duration = 1.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1005688098]
+material = SubResource("ShaderMaterial_6bp64")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_21xkr")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=402365616]
+material = SubResource("ShaderMaterial_h2yge")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_smycg")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
