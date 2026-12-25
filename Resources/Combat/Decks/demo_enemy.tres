@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DeckDefinition" format=3 uid="uid://3qaqjqn6t8q5"]
+
+[ext_resource type="Script" uid="uid://bofuhvxcqaohg" path="res://Resource_init/Combat/deck_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://xkpwho8wa3rl" path="res://Resource_init/Combat/card_definition.gd" id="2"]
+[ext_resource type="Resource" uid="uid://dimgmst6ks2lo" path="res://Resources/Combat/default_card_skin.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://d4blj534c7oq3" path="res://UI_textures/Combat/portrait_moon.svg" id="4"]
+
+[sub_resource type="Resource" id="Card0"]
+resource_name = "Рыцарь"
+script = ExtResource("2")
+rarity = 3
+block_ids = Dictionary[String, String]({
+"action": "action.attack",
+"target": "target.opposite"
+})
+power = 12
+max_hp = 26
+armor = 7
+armor_stacks = 2
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 26
+
+[sub_resource type="Resource" id="Card1"]
+resource_name = "Алхимик"
+script = ExtResource("2")
+rarity = 2
+block_ids = Dictionary[String, String]({
+"action": "action.poison",
+"target": "target.random_enemy"
+})
+power = 10
+max_hp = 19
+armor = 4
+armor_stacks = 2
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 19
+
+[sub_resource type="Resource" id="Card2"]
+resource_name = "Стрелок"
+script = ExtResource("2")
+rarity = 2
+block_ids = Dictionary[String, String]({
+"action": "action.attack",
+"target": "target.opposite"
+})
+power = 10
+max_hp = 19
+armor = 4
+armor_stacks = 2
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 19
+
+[resource]
+script = ExtResource("1")
+cards = Array[ExtResource("2")]([SubResource("Card0"), SubResource("Card1"), SubResource("Card2"), SubResource("Card0"), SubResource("Card1"), SubResource("Card2")])
+reserve_shells = Array[ExtResource("2")]([SubResource("Card2"), SubResource("Card0"), SubResource("Card1"), SubResource("Card0"), SubResource("Card2"), SubResource("Card1")])

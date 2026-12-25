@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="DeckDefinition" format=3 uid="uid://bcr7pyddlaxfh"]
+
+[ext_resource type="Script" uid="uid://bofuhvxcqaohg" path="res://Resource_init/Combat/deck_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://xkpwho8wa3rl" path="res://Resource_init/Combat/card_definition.gd" id="2"]
+[ext_resource type="Resource" uid="uid://dimgmst6ks2lo" path="res://Resources/Combat/default_card_skin.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://d4blj534c7oq3" path="res://UI_textures/Combat/portrait_moon.svg" id="4"]
+
+[sub_resource type="Resource" id="Card0"]
+resource_name = "Дозорная"
+script = ExtResource("2")
+rarity = 2
+block_ids = Dictionary[String, String]({
+"action": "action.attack",
+"target": "target.opposite"
+})
+power = 10
+max_hp = 19
+armor = 4
+armor_stacks = 2
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 19
+
+[sub_resource type="Resource" id="Card1"]
+resource_name = "Лекарь"
+script = ExtResource("2")
+rarity = 2
+block_ids = Dictionary[String, String]({
+"action": "action.heal",
+"target": "target.lowest_ally"
+})
+power = 10
+max_hp = 19
+armor = 4
+armor_stacks = 2
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 19
+
+[sub_resource type="Resource" id="Card2"]
+resource_name = "Искра"
+script = ExtResource("2")
+card_type = 2
+rarity = 4
+block_ids = Dictionary[String, String]({
+"action": "action.fire",
+"target": "target.opposite"
+})
+power = 15
+max_hp = 33
+armor = 10
+armor_stacks = 0
+portrait = ExtResource("4")
+skin = ExtResource("3")
+shot_timing = 1
+anchor_column = 1
+hp = 33
+
+[sub_resource type="Resource" id="Card3"]
+resource_name = "Засада"
+script = ExtResource("2")
+card_type = 3
+rarity = 5
+block_ids = Dictionary[String, String]({
+"action": "action.attack",
+"target": "target.opposite",
+"trigger": "trigger.damaged"
+})
+power = 18
+max_hp = 41
+armor = 13
+armor_stacks = 0
+portrait = ExtResource("4")
+skin = ExtResource("3")
+anchor_column = 2
+hp = 41
+
+[sub_resource type="Resource" id="Card4"]
+resource_name = "Ночной яд"
+script = ExtResource("2")
+card_type = 2
+rarity = 4
+block_ids = Dictionary[String, String]({
+"action": "action.poison",
+"target": "target.opposite"
+})
+power = 15
+max_hp = 33
+armor = 10
+armor_stacks = 0
+portrait = ExtResource("4")
+skin = ExtResource("3")
+shot_timing = 2
+anchor_column = 1
+hp = 33
+
+[sub_resource type="Resource" id="Card5"]
+resource_name = "Возмездие"
+script = ExtResource("2")
+card_type = 3
+rarity = 5
+block_ids = Dictionary[String, String]({
+"action": "action.attack",
+"target": "target.highest_enemy",
+"trigger": "trigger.healed"
+})
+power = 18
+max_hp = 41
+armor = 13
+armor_stacks = 0
+portrait = ExtResource("4")
+skin = ExtResource("3")
+hp = 41
+
+[resource]
+script = ExtResource("1")
+cards = Array[ExtResource("2")]([SubResource("Card0"), SubResource("Card1"), SubResource("Card2"), SubResource("Card3"), SubResource("Card4"), SubResource("Card5")])
+spare_blocks = Dictionary[String, Vector3i]({
+"side.crit": Vector3i(0, 0, 1),
+"side.growth": Vector3i(0, 0, 1),
+"side.vampirism": Vector3i(0, 0, 1),
+"side.wave": Vector3i(0, 0, 1),
+"target.all_allies": Vector3i(0, 3, 0),
+"target.all_enemies": Vector3i(0, 3, 0),
+"target.highest_enemy": Vector3i(0, 2, 0),
+"target.random_enemy": Vector3i(0, 2, 0)
+})

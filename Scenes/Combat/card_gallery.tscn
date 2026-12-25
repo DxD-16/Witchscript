@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bqmh062kmrbhu"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Combat/card_view.tscn" id="1_card"]
+[ext_resource type="Script" path="res://Scenes/Combat/card_gallery.gd" id="2_builder"]
+
+[node name="CardGallery" type="ColorRect" unique_id=1271902313]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078, 0.067, 0.102, 1)
+script = ExtResource("2_builder")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1874407999]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 46.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cards" type="HBoxContainer" parent="Center" unique_id=2025179280]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Rarity1" parent="Center/Cards" unique_id=705512608 instance=ExtResource("1_card")]
+layout_mode = 2
+rarity = 1
+
+[node name="Rarity2" parent="Center/Cards" unique_id=315756007 instance=ExtResource("1_card")]
+layout_mode = 2
+rarity = 2
+card_type = 1
+block_ids = Dictionary[String, String]({"trigger": "trigger.damaged", "action": "action.heal", "target": "target.lowest_ally"})
+
+[node name="Rarity3" parent="Center/Cards" unique_id=223441272 instance=ExtResource("1_card")]
+layout_mode = 2
+rarity = 3
+card_type = 2
+block_ids = Dictionary[String, String]({"action": "action.poison", "target": "target.all_enemies", "boost": "boost.first_strike"})
+block_ranks = Dictionary[String, int]({"action": 2})
+
+[node name="Rarity4" parent="Center/Cards" unique_id=73464324 instance=ExtResource("1_card")]
+layout_mode = 2
+rarity = 4
+card_type = 3
+block_ids = Dictionary[String, String]({"trigger": "trigger.cycle_start", "action": "action.remove_status", "target": "target.all_allies"})
+
+[node name="Rarity5" parent="Center/Cards" unique_id=2050706285 instance=ExtResource("1_card")]
+layout_mode = 2
+rarity = 5
+block_ids = Dictionary[String, String]({"action": "action.summon", "summon_action": "action.attack", "target": "target.opposite", "boost": "boost.vanguard", "cost": "cost.blood", "side": "side.crit"})
+block_ranks = Dictionary[String, int]({"action": 3, "summon_action": 2})

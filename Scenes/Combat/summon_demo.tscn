@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Combat/battle.tscn" id="1_battle"]
+[ext_resource type="Resource" path="res://Resources/Combat/Decks/demo_summoners.tres" id="2_summoners"]
+
+[node name="SummonDemo" instance=ExtResource("1_battle")]
+player_deck = ExtResource("2_summoners")
+manual_setup = true

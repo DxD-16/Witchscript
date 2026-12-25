@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bmtp66kj4qpld"]
+
+[ext_resource type="PackedScene" uid="uid://b7uhmvu0fq4te" path="res://Scenes/button.tscn" id="1_k5gp2"]
+[ext_resource type="Texture2D" uid="uid://d1cn7uubp4vx8" path="res://UI_textures/Frame_pressed.png" id="2_yxepq"]
+
+[node name="Inventory" type="Control" unique_id=533876602]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="transparent_bg" type="ColorRect" parent="." unique_id=1753885298]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 0.53333336)
+
+[node name="black_bg" type="ColorRect" parent="transparent_bg" unique_id=1527795797]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 930.0
+offset_bottom = 510.0
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="transparent_bg/black_bg" unique_id=443420070]
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 470.0
+theme_override_constants/separation = 0
+
+[node name="title_box" type="HBoxContainer" parent="transparent_bg/black_bg/VBoxContainer" unique_id=1651060969]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 765
+alignment = 2
+
+[node name="Label" type="Label" parent="transparent_bg/black_bg/VBoxContainer/title_box" unique_id=1049271459]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.70980394, 0.25490198, 1)
+theme_override_font_sizes/font_size = 24
+text = "Inventory"
+
+[node name="Button" parent="transparent_bg/black_bg/VBoxContainer/title_box" unique_id=468449298 instance=ExtResource("1_k5gp2")]
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+text = "×"
+
+[node name="inventory_box" type="HBoxContainer" parent="transparent_bg/black_bg/VBoxContainer" unique_id=980393800]
+custom_minimum_size = Vector2(0, 430)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="transparent_bg/black_bg/VBoxContainer/inventory_box" unique_id=1833711537]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="cards" type="NinePatchRect" parent="transparent_bg/black_bg/VBoxContainer/inventory_box/VBoxContainer" unique_id=1731320144]
+custom_minimum_size = Vector2(640, 240)
+layout_mode = 2
+texture = ExtResource("2_yxepq")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="blocks" type="NinePatchRect" parent="transparent_bg/black_bg/VBoxContainer/inventory_box/VBoxContainer" unique_id=429760661]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+texture = ExtResource("2_yxepq")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="description_box" type="NinePatchRect" parent="transparent_bg/black_bg/VBoxContainer/inventory_box" unique_id=1147008704]
+custom_minimum_size = Vector2(250, 430)
+custom_maximum_size = Vector2(-1, 430)
+layout_mode = 2
+texture = ExtResource("2_yxepq")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20

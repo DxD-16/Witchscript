@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/block_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Resources/Combat/Icons/side.growth.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+key = "growth"
+title = "Рост по циклам"
+icon = ExtResource("2")
+mechanic = "side.growth"
+ranks = Vector3i(5,10,15)
+limits = Vector3i(25, 50, 75)

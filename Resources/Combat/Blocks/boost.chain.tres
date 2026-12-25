@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDefinition" format=3 uid="uid://c3ncc8px4pola"]
+
+[ext_resource type="Script" uid="uid://cf3jcx6awsfeb" path="res://Resource_init/Combat/block_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Resources/Combat/Icons/boost.chain.tres" id="2"]
+[ext_resource type="Script" uid="uid://dbml6ifby01kh" path="res://Resource_init/Combat/block_condition.gd" id="3"]
+
+[sub_resource type="Resource" id="Condition"]
+script = ExtResource("3")
+subject = 1
+test = 7
+
+[resource]
+script = ExtResource("1")
+key = "chain"
+title = "Цепочка"
+icon = ExtResource("2")
+mechanic = "boost.bonus"
+ranks = Vector3i(30, 60, 100)
+conditions = Array[ExtResource("3")]([SubResource("Condition")])

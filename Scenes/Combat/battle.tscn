@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bbch6lfoj2272"]
+
+[ext_resource type="Script" uid="uid://b54fxpv8k1dca" path="res://Scenes/Combat/battle.gd" id="1"]
+[ext_resource type="Resource" uid="uid://bcr7pyddlaxfh" path="res://Resources/Combat/Decks/demo_preparation.tres" id="2_3rw4r"]
+[ext_resource type="Resource" uid="uid://3qaqjqn6t8q5" path="res://Resources/Combat/Decks/demo_enemy.tres" id="3"]
+[ext_resource type="Resource" path="res://Resources/Combat/Avatars/moon.tres" id="4"]
+[ext_resource type="Resource" path="res://Resources/Combat/Avatars/ember.tres" id="5"]
+
+[node name="Battle" type="ColorRect" unique_id=1391913883]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.067, 0.055, 0.098, 1)
+script = ExtResource("1")
+player_deck = ExtResource("2_3rw4r")
+enemy_deck = ExtResource("3")
+player_avatar = ExtResource("4")
+enemy_avatar = ExtResource("5")

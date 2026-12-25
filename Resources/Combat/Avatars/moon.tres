@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AvatarDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/avatar_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://UI_textures/Combat/portrait_moon.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Луна"
+portrait = ExtResource("2")
+max_hp = 60
+positions = 6
+power_bonus = 1
+effect = 1
+interval = 2
+amount = 4
+targets = 2
+priority = 0

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Combat/battle.tscn" id="1_battle"]
+[ext_resource type="Resource" path="res://Resources/Combat/Decks/demo_preparation.tres" id="2_deck"]
+
+[node name="PreparationDemo" instance=ExtResource("1_battle")]
+player_deck = ExtResource("2_deck")
+enemy_deck = ExtResource("2_deck")
+manual_setup = true

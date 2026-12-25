@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AvatarDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/avatar_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://UI_textures/Combat/action_flame.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "Пламя"
+portrait = ExtResource("2")
+max_hp = 60
+positions = 6
+power_bonus = 0
+effect = 2
+interval = 2
+amount = 1
+targets = 1
+priority = 1

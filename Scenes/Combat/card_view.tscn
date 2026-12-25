@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Combat/card_view.gd" id="1_view"]
+[ext_resource type="Resource" path="res://Resources/Combat/default_card_skin.tres" id="2_skin"]
+[ext_resource type="Texture2D" path="res://UI_textures/Combat/portrait_moon.svg" id="3_portrait"]
+
+[node name="CardView" type="Control"]
+custom_minimum_size = Vector2(96, 128)
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -64.0
+offset_right = 48.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_view")
+skin = ExtResource("2_skin")
+rarity = 4
+portrait = ExtResource("3_portrait")
+
+[node name="Backing" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 93.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.065, 0.04, 0.094, 1)
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 90.0
+offset_bottom = 86.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StatsBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 84.0
+offset_right = 90.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.065, 0.04, 0.094, 1)
+
+[node name="Blocks" type="Control" parent="."]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="PowerSymbol" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 82.0
+offset_right = 33.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8196, 0.502, 1)
+theme_override_font_sizes/font_size = 11
+text = "Сила"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Power" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 82.0
+offset_right = 53.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8196, 0.502, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.025, 0.075, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Armor" type="Control" parent="."]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 82.0
+offset_right = 90.0
+offset_bottom = 104.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Armor"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 14.0
+offset_bottom = 19.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Armor"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 0.0
+offset_right = 38.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.741, 0.871, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.025, 0.075, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Health" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 104.0
+offset_right = 80.0
+offset_bottom = 118.0
+mouse_filter = 2
+nine_patch_stretch = true
+
+[node name="HealthText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 101.0
+offset_right = 79.0
+offset_bottom = 121.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.878, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.025, 0.075, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 128.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0

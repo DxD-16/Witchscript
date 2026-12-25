@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://7p0oyl2uici6"]
+
+[ext_resource type="Script" uid="uid://cv5iupcip7r78" path="res://Scenes/Combat/block_view.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Resources/Combat/Icons/trigger.turn.tres" id="2_bam15"]
+
+[sub_resource type="SystemFont" id="Font_labels"]
+font_names = PackedStringArray("Segoe UI", "Arial", "DejaVu Sans")
+subpixel_positioning = 0
+
+[node name="BlockView" type="Control" unique_id=1625601263]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 48)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -24.0
+offset_right = 22.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "Мой ход I
+Триггер · Мой ход
+trigger.turn"
+script = ExtResource("1_script")
+block_id = "trigger.turn"
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1106540059]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = 5.0
+offset_right = 16.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = ExtResource("2_bam15")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="." unique_id=137665690]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -53.0
+offset_top = 47.0
+offset_right = 53.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.83, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = SubResource("Font_labels")
+theme_override_font_sizes/font_size = 12
+text = "Мой ход"
+horizontal_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2

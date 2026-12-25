@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/block_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Resources/Combat/Icons/trigger.healed.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+key = "enemy_healed"
+title = "Лечение врага"
+icon = ExtResource("2")
+mechanic = "trigger.healed"
+scope = 1

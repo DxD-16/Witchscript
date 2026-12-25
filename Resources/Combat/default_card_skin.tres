@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardSkin" format=3 uid="uid://dimgmst6ks2lo"]
+
+[ext_resource type="Script" uid="uid://by7rfo2vkd541" path="res://Resource_init/Combat/card_skin.gd" id="1_skin"]
+[ext_resource type="Texture2D" uid="uid://bh0i2oce5xegl" path="res://UI_textures/card_frames.png" id="2_atlas"]
+[ext_resource type="Texture2D" uid="uid://dkw6lxjovw0cd" path="res://UI_textures/Combat/armor.svg" id="3_armor"]
+[ext_resource type="Texture2D" uid="uid://dqsk2ak3lrcda" path="res://UI_textures/Combat/hp_under.svg" id="4_under"]
+[ext_resource type="Texture2D" uid="uid://faou7l8586d1" path="res://UI_textures/Combat/hp_fill.svg" id="5_fill"]
+[ext_resource type="Texture2D" uid="uid://k58bs0fwq1jm" path="res://UI_textures/Combat/hp_over.svg" id="6_over"]
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = ExtResource("2_atlas")
+region = Rect2(0, 0, 96, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = ExtResource("2_atlas")
+region = Rect2(96, 0, 96, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = ExtResource("2_atlas")
+region = Rect2(192, 0, 96, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = ExtResource("2_atlas")
+region = Rect2(288, 0, 96, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = ExtResource("2_atlas")
+region = Rect2(384, 0, 96, 128)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_skin")
+frames = Array[Texture2D]([SubResource("Frame_1"), SubResource("Frame_2"), SubResource("Frame_3"), SubResource("Frame_4"), SubResource("Frame_5")])
+armor_icon = ExtResource("3_armor")
+hp_under = ExtResource("4_under")
+hp_fill = ExtResource("5_fill")
+hp_over = ExtResource("6_over")

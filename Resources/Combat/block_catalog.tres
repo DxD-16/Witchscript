@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BlockCatalog" format=3 uid="uid://c2257s13qldbf"]
+
+[ext_resource type="Script" uid="uid://bvuhui4xptwfx" path="res://Resource_init/Combat/block_catalog.gd" id="1_script"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.turn.tres" id="b0"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.damaged.tres" id="b1"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.healed.tres" id="b2"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.death.tres" id="b3"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.cycle_start.tres" id="b4"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/trigger.cycle_end.tres" id="b5"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.attack.tres" id="b6"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.heal.tres" id="b7"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.poison.tres" id="b8"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.fire.tres" id="b9"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.weakness.tres" id="b10"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.freeze.tres" id="b11"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.break_armor.tres" id="b12"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.summon.tres" id="b13"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.restore_armor.tres" id="b14"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/action.remove_status.tres" id="b15"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.opposite.tres" id="b16"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.lowest_ally.tres" id="b17"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.random_enemy.tres" id="b18"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.all_enemies.tres" id="b19"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.all_allies.tres" id="b20"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/target.highest_enemy.tres" id="b21"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.mark.tres" id="b22"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.finish.tres" id="b23"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.first_strike.tres" id="b24"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.unarmored.tres" id="b25"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.desperation.tres" id="b26"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.outnumbered.tres" id="b27"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.vanguard.tres" id="b28"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/boost.chain.tres" id="b29"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/cost.blood.tres" id="b30"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/cost.armor.tres" id="b31"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/cost.cleanse.tres" id="b32"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/cost.overload.tres" id="b33"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.vampirism.tres" id="b34"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.crit.tres" id="b35"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.wave.tres" id="b36"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.double_turn.tres" id="b37"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.ricochet.tres" id="b38"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.growth.tres" id="b39"]
+[ext_resource type="Resource" path="res://Resources/Combat/Blocks/side.pierce.tres" id="b40"]
+[ext_resource type="Script" uid="uid://cf3jcx6awsfeb" path="res://Resource_init/Combat/block_definition.gd" id="block"]
+
+[resource]
+script = ExtResource("1_script")
+blocks = Array[ExtResource("block")]([ExtResource("b0"), ExtResource("b1"), ExtResource("b2"), ExtResource("b3"), ExtResource("b4"), ExtResource("b5"), ExtResource("b6"), ExtResource("b7"), ExtResource("b8"), ExtResource("b9"), ExtResource("b10"), ExtResource("b11"), ExtResource("b12"), ExtResource("b13"), ExtResource("b14"), ExtResource("b15"), ExtResource("b16"), ExtResource("b17"), ExtResource("b18"), ExtResource("b19"), ExtResource("b20"), ExtResource("b21"), ExtResource("b22"), ExtResource("b23"), ExtResource("b24"), ExtResource("b25"), ExtResource("b26"), ExtResource("b27"), ExtResource("b28"), ExtResource("b29"), ExtResource("b30"), ExtResource("b31"), ExtResource("b32"), ExtResource("b33"), ExtResource("b34"), ExtResource("b35"), ExtResource("b36"), ExtResource("b37"), ExtResource("b38"), ExtResource("b39"), ExtResource("b40")])
+categories = Dictionary[String, String]({
+"action": "Действие",
+"boost": "Усиление",
+"cost": "Цена",
+"side": "Побочка",
+"target": "Цель",
+"trigger": "Триггер"
+})

@@ -1,0 +1,98 @@
+[gd_scene format=4 uid="uid://gb1ux541emc"]
+
+[ext_resource type="Shader" uid="uid://dsyi8ahm8jakr" path="res://Other/star_sky.gdshader" id="1_sky"]
+[ext_resource type="Script" uid="uid://i5y4gjcrie45" path="res://Scenes/star_sky.gd" id="2_motion"]
+[ext_resource type="PackedScene" path="res://Scenes/planet_1.tscn" id="3_planet"]
+[ext_resource type="PackedScene" path="res://Scenes/planet_2.tscn" id="4_planet"]
+
+[sub_resource type="Gradient" id="Gradient_galaxy"]
+offsets = PackedFloat32Array(0, 0.45, 0.8, 1)
+colors = PackedColorArray(0.1686275, 0.1686275, 0.2705882, 1, 0.2509804, 0.2862745, 0.4509804, 1, 0.7411765, 0.4156863, 0.3843137, 1, 1, 0.9333333, 0.5137255, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_galaxy"]
+gradient = SubResource("Gradient_galaxy")
+
+[sub_resource type="Gradient" id="Gradient_stars"]
+offsets = PackedFloat32Array(0, 0.25, 0.48, 0.75, 1)
+colors = PackedColorArray(1, 0.25, 0.32, 1, 1, 0.68, 0.42, 1, 1, 0.96, 0.84, 1, 0.44, 0.81, 1, 1, 0.58, 0.42, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="StarSpectrum"]
+gradient = SubResource("Gradient_stars")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+resource_local_to_scene = true
+shader = ExtResource("1_sky")
+shader_parameter/sky_brightness = 0.5999999865888
+shader_parameter/sky_color = Color(0.02299134, 0.030035809, 0.078288175, 1)
+shader_parameter/star_gradient = SubResource("StarSpectrum")
+shader_parameter/hidden_count = 0
+shader_parameter/hidden_stars = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/sky_seed = 268.0
+shader_parameter/density = 2.0
+shader_parameter/twinkle_speed = 1.0
+shader_parameter/twinkle_strength = 0.55
+shader_parameter/parallax = 1.0
+shader_parameter/view_offset = Vector2(0, 0)
+shader_parameter/nebula_count = 4
+shader_parameter/nebula_round_chance = 0.5
+shader_parameter/nebula_motion_speed = 2.0000000298024
+shader_parameter/nebula_motion_strength = 0.999999977648
+shader_parameter/nebula_random_position = true
+shader_parameter/nebula_pixel_size = 1
+shader_parameter/nebula_center = Vector2(298, 178)
+shader_parameter/nebula_star_chance = 0.999999977648
+shader_parameter/nebula_dust = 0.2999999932944
+shader_parameter/nebula_dust_scale = 1.20000002533201
+shader_parameter/nebula_core_strength = 1.999999955296
+shader_parameter/nebula_opacity = 0.1999999955296
+shader_parameter/nebula_density = 0.999999977648
+shader_parameter/nebula_min_scale = 0.098
+shader_parameter/nebula_max_scale = 0.173
+shader_parameter/galaxy_enabled = true
+shader_parameter/galaxy_gradient = SubResource("GradientTexture_galaxy")
+shader_parameter/galaxy_center = Vector2(480, 190)
+shader_parameter/galaxy_core_offset = 76.0
+shader_parameter/galaxy_falloff_radius = 410.0
+shader_parameter/galaxy_angle = -28.0
+shader_parameter/galaxy_width = 338.0
+shader_parameter/galaxy_brightness = 0.45
+shader_parameter/galaxy_dust = 0.65
+shader_parameter/galaxy_star_density = 0.22
+shader_parameter/meteor_opacity = 0.0
+shader_parameter/meteor_origin = Vector2(0, 0)
+shader_parameter/meteor_direction = Vector2(0, 0)
+shader_parameter/meteor_path = Vector4(0, 0, 0, 0)
+shader_parameter/meteor_tint = Color(1, 0.9333333, 0.5137255, 1)
+
+
+[node name="StarSky" type="ColorRect" unique_id=1175466260]
+material = SubResource("ShaderMaterial_sky")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_motion")
+mouse_travel = 50.0
+first_meteor_delay = 40.0
+rise_time = 0.1
+fade_time = 0.4
+glow_strength = 1.0
+particle_count = 3
+
+[node name="Planet1" parent="." unique_id=1945290902 instance=ExtResource("3_planet")]
+layout_mode = 1
+
+[node name="Planet2" parent="." unique_id=613701300 instance=ExtResource("4_planet")]
+layout_mode = 1
+
+[node name="ForegroundStars" type="ColorRect" parent="." unique_id=1188858332]
+use_parent_material = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)

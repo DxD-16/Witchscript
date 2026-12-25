@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DeckDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/deck_definition.gd" id="1"]
+[ext_resource type="Script" path="res://Resource_init/Combat/card_definition.gd" id="2"]
+[ext_resource type="Resource" path="res://Resources/Combat/default_card_skin.tres" id="3"]
+[ext_resource type="Texture2D" path="res://UI_textures/Combat/portrait_moon.svg" id="4"]
+
+[sub_resource type="Resource" id="Invoker"]
+script = ExtResource("2")
+resource_name = "Заклинатель"
+rarity = 4
+max_hp = 46
+power = 12
+skin = ExtResource("3")
+portrait = ExtResource("4")
+block_ids = Dictionary[String, String]({"action":"action.summon", "summon_action":"action.attack", "target":"target.opposite"})
+block_ranks = Dictionary[String, int]({"action":2, "summon_action":2})
+
+[sub_resource type="Resource" id="Keeper"]
+script = ExtResource("2")
+resource_name = "Хранитель"
+card_type = 1
+rarity = 3
+max_hp = 36
+power = 8
+skin = ExtResource("3")
+portrait = ExtResource("4")
+block_ids = Dictionary[String, String]({"trigger":"trigger.cycle_end", "action":"action.summon", "summon_action":"action.heal", "target":"target.lowest_ally"})
+block_ranks = Dictionary[String, int]({"action":1, "summon_action":1})
+
+[resource]
+script = ExtResource("1")
+cards = Array[ExtResource("2")]([SubResource("Invoker"), SubResource("Keeper")])
+spare_blocks = Dictionary[String, Vector3i]({
+"action.attack": Vector3i(1,0,0),
+"action.fire": Vector3i(1,0,0),
+"action.summon": Vector3i(0,0,1),
+"target.all_enemies": Vector3i(1,0,0),
+"trigger.cycle_start": Vector3i(1,0,0)
+})

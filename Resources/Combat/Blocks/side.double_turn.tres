@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDefinition" format=3]
+
+[ext_resource type="Script" path="res://Resource_init/Combat/block_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Resources/Combat/Icons/side.double_turn.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+key = "double_turn"
+title = "Двойной ход"
+icon = ExtResource("2")
+mechanic = "side.double_turn"
+ranks = Vector3i(2,3,4)

@@ -32,11 +32,38 @@ Button/styles/pressed = SubResource("StyleBoxEmpty_c4mwi")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dg77c"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6bp64"]
+[sub_resource type="Gradient" id="Gradient_svtet"]
+offsets = PackedFloat32Array(0.35955057, 0.68164796)
+colors = PackedColorArray(0.80388385, 0.5127242, 1, 1, 0, 0.91764706, 0.92156863, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c4mwi"]
+gradient = SubResource("Gradient_svtet")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nrk2b"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_svtet"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_nrk2b")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iju5o"]
 shader = ExtResource("2_iju5o")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_svtet")
+shader_parameter/gradient_tex = SubResource("GradientTexture2D_c4mwi")
+shader_parameter/scroll_speed = 1.999999955296
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/mix_amount = 1.0
+shader_parameter/blend_mode = 0
+shader_parameter/wave_origin = Vector2(0.5, 0.5)
+shader_parameter/wave_rect_size = Vector2(2, 2)
+shader_parameter/wave_progress = 1.0
+shader_parameter/wave_opacity = 0.0
+shader_parameter/wave_width = 40.0000018525
 
 [sub_resource type="Gradient" id="Gradient_edukx"]
-colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_21xkr"]
 gradient = SubResource("Gradient_edukx")
@@ -80,9 +107,11 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_dg77c")
 script = ExtResource("1_smycg")
 hover_duration = 1.0
 unhover_duration = 1.0
+pulse_speed = 4.0
+pulse_opacity = 0.2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1005688098]
-material = SubResource("ShaderMaterial_6bp64")
+material = SubResource("ShaderMaterial_iju5o")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

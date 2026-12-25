@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AbilityPreview" format=3 uid="uid://0rvluis5djgm"]
+
+[ext_resource type="Script" uid="uid://cw64t2vgs475w" path="res://Resource_init/Combat/ability_preview.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+phrases = Dictionary[String, String]({
+"action.attack": "Наносит {value} ед. урона до защиты.",
+"action.break_armor": "{value} ст. Броня не защищает, не расходуется и не восстанавливается.",
+"action.dot": "{value} ст. Урон за тик — {tick}.",
+"action.freeze": "{value} ст. Каждый стак отменяет одну активацию со всеми повторами.",
+"action.heal": "Восстанавливает до {value} HP.",
+"action.remove_status": "Снимает {value}, начиная с самого нового.",
+"action.restore_armor": "Возвращает стаки брони — до {value}.",
+"action.summon": "Призывает существо. Запас стаков — {value}.",
+"action.weakness": "{value} ст. Сила носителя снижена на {loss}%.",
+"cost.armor": "Тратит до {value} ст. брони. За каждый добавляет к силе величину брони.",
+"cost.blood": "Платит {value} HP и прибавляет столько же к силе. Нужна полная оплата.",
+"cost.cleanse": "Снимает свои статусы без детонации. +{value}% силы за каждый вид.",
+"cost.overload": "Сила ×{value}. Пропускает следующую активацию.",
+"side.crit": "эффект ×{crit} каждое {value}-е действие.",
+"side.double_turn": "Исполнений за активацию — {value}. Одна оплата и один расход стака за ход существа.",
+"side.growth": "+{value}% за прошедший цикл, максимум +{cap}%.",
+"side.pierce": "Игнорирует броню и сохраняет стаки. +{value}% урона за каждый действующий стак.",
+"side.ricochet": "После убийства бьёт случайного врага. Каждый отскок ×{value}.",
+"side.vampirism": "Лечит на {value}% суммарного нанесённого урона.",
+"side.wave": "Соседи цели получают по {value}% величины.",
+"trigger.cycle_end": "В конце цикла",
+"trigger.cycle_start": "В начале цикла",
+"trigger.damaged": "При получении прямого урона или оплате Кровью",
+"trigger.death": "При гибели карты или существа",
+"trigger.healed": "При восстановлении HP",
+"trigger.on_play": "При розыгрыше",
+"trigger.turn": "В свой ход"
+})
